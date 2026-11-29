@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/customers
+    url: jdbc:postgresql://localhost:5433/customers
     username: ticketflow
     password: ${CUSTOMERS_DB_PASSWORD}
   jpa:
