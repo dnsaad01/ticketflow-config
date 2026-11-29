@@ -17,14 +17,31 @@ spring:
           issuer-uri: http://localhost:8180/realms/ticketflow
   cloud:
     openfeign:
+      circuitbreaker:
+        enabled: true
       client:
         config:
           default:
             connect-timeout: 2000
             read-timeout: 3000
 
+# Instance = EventClient#get(Long) (nom généré : EventClientgetLong).
+resilience4j:
+  circuitbreaker:
+    instances:
+      EventClientgetLong:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        ignore-exceptions:
+          - "feign.FeignException$NotFound"
+          - "feign.FeignException$BadRequest"
+
 management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,circuitbreakers
